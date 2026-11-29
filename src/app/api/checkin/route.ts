@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { CARD_SIZE, rewardForVisit, nextProgress, isBirthdayWeek, BIRTHDAY_REWARD } from "@/lib/rewards";
+import { tellMiloe } from "@/lib/miloe-visit";
 
 function normPhone(p: unknown): string | null {
   const d = String(p ?? "").replace(/\D/g, "");
@@ -22,6 +23,10 @@ function phoenixToday(): string {
 type Member = {
   id: string;
   name: string | null;
+  email: string | null;
+  phone: string | null;
+  email_subscribed: boolean | null;
+  sms_consent: boolean | null;
   punch_progress: number;
   birth_month: number | null;
   birth_day: number | null;
@@ -43,7 +48,7 @@ export async function POST(req: Request) {
     }
 
     const found = (await sql`
-      select id, name, punch_progress, birth_month, birth_day
+      select id, name, email, phone, email_subscribed, sms_consent, punch_progress, birth_month, birth_day
       from members
       where (${phone10}::text is not null
               and right(regexp_replace(coalesce(phone, ''), '[^0-9]', '', 'g'), 10) = ${phone10})
@@ -75,6 +80,9 @@ export async function POST(req: Request) {
         target: CARD_SIZE,
       });
     }
+
+    // One review request after the visit, through the Miloe engine (never blocks the check-in).
+    await tellMiloe({ visitId: inserted[0].id, name: member.name, email: member.email, phone: member.phone, emailSubscribed: Boolean(member.email_subscribed), smsConsent: Boolean(member.sms_consent) });
 
     const progress = member.punch_progress + 1;
     const rewardEarned: string | null = rewardForVisit(progress);
