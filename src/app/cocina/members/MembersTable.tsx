@@ -162,7 +162,7 @@ export default function MembersTable({ members }: { members: Member[] }) {
       </div>
 
       <div className="panel">
-        <table className="t">
+        <table className="t t-stack t-sortable">
           <thead>
             <tr>
               <th
@@ -218,23 +218,23 @@ export default function MembersTable({ members }: { members: Member[] }) {
                   }
                 }}
               >
-                <td>
+                <td className="t-lead" data-label="">
                   {m.name ?? <span className="muted">(no name)</span>}
                   {m.lifetime_visits === 0 ? (
                     <>{" "}<span className="pill bad">New signup</span></>
                   ) : null}
                 </td>
-                <td>
+                <td data-label="Contact">
                   {m.email ?? m.phone ?? <span className="muted">—</span>}
                 </td>
-                <td>
+                <td data-label="Card">
                   {m.punch_progress} / {CARD_SIZE}
                   {ONE_AWAY.has(m.punch_progress) ? (
                     <>{" "}<span className="pill">1 away</span></>
                   ) : null}
                 </td>
-                <td><LastVisit at={m.last_visit_at} /></td>
-                <td>
+                <td data-label="Last visit"><LastVisit at={m.last_visit_at} /></td>
+                <td data-label="Birthday">
                   {fmtBirthday(m.birth_month, m.birth_day)}
                   {isBirthdayWeek(m.birth_month, m.birth_day) ? (
                     <>{" "}<span className="pill bday">this week</span></>

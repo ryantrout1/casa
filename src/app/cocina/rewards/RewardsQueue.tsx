@@ -56,7 +56,7 @@ export default function RewardsQueue({ rows }: { rows: Row[] }) {
           who hasn&apos;t visited yet. Uncheck the filter to see them.
         </p>
       ) : (
-        <table className="t">
+        <table className="t t-stack">
           <thead>
             <tr>
               <th>Member</th>
@@ -72,13 +72,13 @@ export default function RewardsQueue({ rows }: { rows: Row[] }) {
               const aged = isAgedWaiting(r.earned_at);
               return (
                 <tr key={r.id}>
-                  <td>
+                  <td className="t-lead" data-label="">
                     <Link href={`/cocina/members/${r.member_id}`}>
                       {r.name ?? r.email ?? r.phone ?? "(no name)"}
                     </Link>
                   </td>
-                  <td><span className="pill good">{rewardQueueLabel(r.type)}</span></td>
-                  <td>
+                  <td data-label="Reward"><span className="pill good">{rewardQueueLabel(r.type)}</span></td>
+                  <td data-label="Guest">
                     {r.lifetime_visits === 0 ? (
                       <>
                         <span className="pill bad">New signup</span>
@@ -91,13 +91,13 @@ export default function RewardsQueue({ rows }: { rows: Row[] }) {
                       </>
                     )}
                   </td>
-                  <td>
+                  <td data-label="Waiting">
                     <div>{fmtDate(r.earned_at)}</div>
                     <span className={aged ? "pill warn" : "muted"}>
                       {days}d waiting
                     </span>
                   </td>
-                  <td style={{ textAlign: "right" }}><RedeemButton rewardId={r.id} /></td>
+                  <td className="t-actions" data-label="" style={{ textAlign: "right" }}><RedeemButton rewardId={r.id} /></td>
                 </tr>
               );
             })}

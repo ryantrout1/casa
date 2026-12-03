@@ -43,13 +43,13 @@ export default function BookingRow({
       role="link"
       aria-label={`Open booking for ${name}`}
     >
-      <td>{received}</td>
-      <td>{pkg}</td>
-      <td>{name}</td>
-      <td>{eventDate}</td>
-      <td>{guests}</td>
-      <td>{est}</td>
-      <td>
+      <td data-label="Received">{received}</td>
+      <td data-label="Package">{pkg}</td>
+      <td className="t-lead" data-label="">{name}</td>
+      <td data-label="Event date">{eventDate}</td>
+      <td data-label="Guests">{guests}</td>
+      <td data-label="Est.">{est}</td>
+      <td data-label="Status">
         {status === "new" ? <strong>new</strong> : status}
         {!emailed ? <span className="muted"> · ✉︎ not sent</span> : null}
       </td>

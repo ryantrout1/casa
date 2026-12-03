@@ -211,8 +211,10 @@ table.t a:hover { text-decoration: underline; }
 .compose .confirm-row label { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: #8a5a1e; font-weight: 700; cursor: pointer; margin: 0; }
 .compose .confirm-row input { width: 18px; height: 18px; accent-color: #EF7126; cursor: pointer; flex: none; }
 
-/* Rewards queue redeem button */
-.redeem-btn{background:var(--orng);color:#fff;border:none;border-radius:8px;padding:7px 16px;font-size:0.85rem;font-weight:700;cursor:pointer}
+/* Rewards queue redeem button. --orng only exists on the public site (.v8),
+   so here it resolved to nothing and the white label sat on no background.
+   A darker orange keeps white text readable (about 5:1). */
+.redeem-btn{background:#b45309;color:#fff;border:none;border-radius:8px;padding:7px 16px;font-size:0.85rem;font-weight:700;cursor:pointer}
 .redeem-btn:hover{filter:brightness(.95)}
 .redeem-btn:disabled{opacity:.6;cursor:default}
 
@@ -335,4 +337,69 @@ table.t a:hover { text-decoration: underline; }
   .search input { min-height: 44px; }
   .search button, .pager button, .pager-size select { min-height: 44px; }
   .redeem-btn { min-height: 44px; padding: 10px 18px; }
+}
+
+/* Phones: tables marked .t-stack become one card per row. Each cell shows
+   its column name from data-label; the .t-lead cell (the name) heads the
+   card, and unlabeled cells (actions, editors) run full width. Tables
+   without .t-stack are untouched. */
+@media (max-width: 640px) {
+  .panel:has(> table.t-stack) { background: transparent; border: 0; padding: 0; }
+  table.t-stack, table.t-stack tbody { display: block; width: 100%; }
+  table.t-stack thead { display: none; }
+  table.t-stack tr {
+    display: flex; flex-direction: column; width: 100%;
+    background: #fff; border: 1px solid #e6e8ec; border-radius: 10px;
+    padding: 12px 14px; margin-bottom: 10px;
+  }
+  table.t-stack td {
+    display: block; width: 100%; padding: 5px 0; border: 0;
+    text-align: right; overflow-wrap: anywhere;
+  }
+  table.t-stack td[data-label]:not([data-label=""])::before {
+    content: attr(data-label); float: left; margin-right: 14px;
+    font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em;
+    color: #9aa0ad; font-weight: 700; line-height: 1.9; text-align: left;
+  }
+  table.t-stack td::after { content: ""; display: block; clear: both; }
+  table.t-stack td.t-lead {
+    order: -1; text-align: left; font-size: 1.02rem; font-weight: 700;
+    color: #1f2430; padding: 0 0 6px;
+  }
+  table.t-stack td.t-actions { text-align: right; padding-top: 10px; }
+  table.t-stack td[colspan] { text-align: left; }
+  table.t-stack tr.row-link:hover td { background: transparent; }
+  table.t-stack tr.row-link:active { background: #faf6ec; }
+  table.t-stack tr.row-link:focus-visible { outline: 2px solid #3B628D; outline-offset: 2px; }
+
+  /* Sortable tables keep their headers as a row of sort chips. */
+  table.t-stack.t-sortable thead { display: block; margin-bottom: 10px; }
+  table.t-stack.t-sortable thead tr {
+    flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px;
+    background: transparent; border: 0; padding: 0; margin: 0;
+  }
+  table.t-stack.t-sortable thead tr::before {
+    content: "Sort by"; font-size: 0.78rem; color: #6b7280; font-weight: 600; margin-right: 2px;
+  }
+  table.t-stack.t-sortable th {
+    display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px;
+    border: 1px solid #d9dde4; border-radius: 999px; background: #fff;
+    text-transform: none; letter-spacing: 0; font-size: 0.85rem; color: #3a4150;
+  }
+  table.t-stack.t-sortable th[aria-sort="ascending"],
+  table.t-stack.t-sortable th[aria-sort="descending"] {
+    background: #1f3a63; border-color: #1f3a63; color: #fff;
+  }
+
+  /* Booking record */
+  .bk-summary { padding: 16px; }
+  .bk-name { font-size: 1.35rem; }
+  .bk-quick { width: 100%; }
+  .bk-quick a { flex: 1; justify-content: center; min-height: 44px; }
+  .bk-facts { gap: 12px 22px; }
+  .bk-head { flex-wrap: wrap; gap: 10px; }
+  .bk-actions { flex-wrap: wrap; }
+  .bk-toggle { height: 44px; }
+  .compose button { min-height: 44px; }
+  .bk-danger { min-height: 44px; }
 }

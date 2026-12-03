@@ -80,7 +80,7 @@ export default async function Dashboard() {
         {near.length === 0 ? (
           <p className="muted">Nobody&apos;s on the edge of a reward right now.</p>
         ) : (
-          <table className="t">
+          <table className="t t-stack">
             <thead>
               <tr>
                 <th>Member</th>
@@ -91,13 +91,13 @@ export default async function Dashboard() {
             <tbody>
               {near.map((m) => (
                 <tr key={m.id}>
-                  <td>
+                  <td className="t-lead" data-label="">
                     <Link href={`/cocina/members/${m.id}`}>
                       {m.name ?? <span className="muted">(no name)</span>}
                     </Link>
                   </td>
-                  <td>{m.punch_progress} / {CARD_SIZE}</td>
-                  <td>
+                  <td data-label="Progress">{m.punch_progress} / {CARD_SIZE}</td>
+                  <td data-label="Next reward">
                     <span className="pill warn">
                       {nextRewardLabel(m.punch_progress)}
                     </span>

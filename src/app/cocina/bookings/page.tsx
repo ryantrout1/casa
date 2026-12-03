@@ -78,7 +78,7 @@ export default async function BookingsPage() {
             submits a catering form.
           </p>
         ) : (
-          <table className="t">
+          <table className="t t-stack">
             <thead>
               <tr>
                 <th>Received</th>

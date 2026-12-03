@@ -120,7 +120,7 @@ export default async function MemberPage({
         {rewards.length === 0 ? (
           <p className="muted">No rewards yet.</p>
         ) : (
-          <table className="t">
+          <table className="t t-stack">
             <thead>
               <tr>
                 <th>Reward</th>
@@ -132,14 +132,14 @@ export default async function MemberPage({
             <tbody>
               {rewards.map((r) => (
                 <tr key={r.id}>
-                  <td>{rewardLabelDetailed(r.type)}</td>
-                  <td>
+                  <td className="t-lead" data-label="">{rewardLabelDetailed(r.type)}</td>
+                  <td data-label="Status">
                     <span className={`pill ${r.status === "earned" ? "warn" : "good"}`}>
                       {r.status}
                     </span>
                   </td>
-                  <td>{fmtDate(r.earned_at)}</td>
-                  <td>{fmtDate(r.redeemed_at)}</td>
+                  <td data-label="Earned">{fmtDate(r.earned_at)}</td>
+                  <td data-label="Redeemed">{fmtDate(r.redeemed_at)}</td>
                 </tr>
               ))}
             </tbody>
@@ -152,7 +152,7 @@ export default async function MemberPage({
         {visits.length === 0 ? (
           <p className="muted">No visits logged yet.</p>
         ) : (
-          <table className="t">
+          <table className="t t-stack">
             <thead>
               <tr>
                 <th>Date</th>
@@ -161,7 +161,7 @@ export default async function MemberPage({
             <tbody>
               {visits.map((v) => (
                 <tr key={v.id}>
-                  <td>{fmtDay(v.visit_date)}</td>
+                  <td data-label="Date">{fmtDay(v.visit_date)}</td>
                 </tr>
               ))}
             </tbody>
