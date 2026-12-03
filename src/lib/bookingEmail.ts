@@ -18,6 +18,28 @@ export type BookingInput = {
   notes?: string | null;
 };
 
+// Everyone who must see every event request. Always included, so an env
+// override can add people but can never drop Ryan or Stephanie.
+export const BOOKING_RECIPIENTS = ["ryan@casadeleyva.com", "info@casadeleyva.net"];
+
+// Restaurant inboxes for a new event request: the fixed list above plus any
+// comma- or semicolon-separated addresses in BOOKINGS_TO, de-duplicated.
+export function bookingRecipients(extra?: string | null): string[] {
+  const out: string[] = [];
+  const seen = new Set<string>();
+  const add = (addr: string) => {
+    const a = addr.trim();
+    if (!a || !a.includes("@")) return;
+    const key = a.toLowerCase();
+    if (seen.has(key)) return;
+    seen.add(key);
+    out.push(a);
+  };
+  BOOKING_RECIPIENTS.forEach(add);
+  (extra ?? "").split(/[,;]/).forEach(add);
+  return out;
+}
+
 function esc(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }

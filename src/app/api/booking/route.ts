@@ -1,6 +1,12 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
-import { bookingSubject, bookingEmailHtml, bookingAckSubject, bookingAckHtml } from "@/lib/bookingEmail";
+import {
+  bookingSubject,
+  bookingEmailHtml,
+  bookingAckSubject,
+  bookingAckHtml,
+  bookingRecipients,
+} from "@/lib/bookingEmail";
 
 export const dynamic = "force-dynamic";
 
@@ -45,8 +51,9 @@ export async function POST(req: Request) {
     `) as { id: string }[];
     const id = rows[0].id;
 
-    // Notify the restaurant. An email failure must NEVER lose the saved lead.
-    const to = process.env.BOOKINGS_TO || "ryan@casadeleyva.com";
+    // Notify the restaurant (Ryan + Stephanie, plus any BOOKINGS_TO extras).
+    // An email failure must NEVER lose the saved lead.
+    const to = bookingRecipients(process.env.BOOKINGS_TO);
     const apiKey = process.env.RESEND_API_KEY;
     if (apiKey) {
       try {
@@ -58,7 +65,7 @@ export async function POST(req: Request) {
           },
           body: JSON.stringify({
             from: FROM,
-            to: [to],
+            to,
             reply_to: email || undefined,
             subject: bookingSubject({ ...b, package: pkg, contactName }),
             html: bookingEmailHtml({
@@ -81,7 +88,7 @@ export async function POST(req: Request) {
       }
 
       // Send the guest a friendly acknowledgement (not a confirmation).
-      // Replies route to the restaurant inbox. Failure here is non-fatal.
+      // Replies route to every restaurant inbox. Failure here is non-fatal.
       if (email) {
         try {
           await fetch(RESEND_URL, {
