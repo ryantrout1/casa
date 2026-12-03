@@ -195,6 +195,7 @@ export default async function CampaignDetail({
           <div>
             <div style={{ fontWeight: 600, marginBottom: 8 }}>Email message</div>
             <div
+              className="email-preview"
               style={{
                 border: "1px solid #e6e8ec",
                 borderRadius: 8,
@@ -249,16 +250,16 @@ export default async function CampaignDetail({
         {engaged.length === 0 ? (
           <p className="muted">No opens or clicks recorded yet. (Events arrive within a few minutes of sending, once the Resend webhook is set up.)</p>
         ) : (
-          <table className="t">
+          <table className="t t-stack">
             <thead>
               <tr><th>Member</th><th>Opened</th><th>Clicked</th></tr>
             </thead>
             <tbody>
               {engaged.map((m) => (
                 <tr key={m.id}>
-                  <td><Link href={`/cocina/members/${m.id}`}>{m.name ?? m.email ?? "(no name)"}</Link></td>
-                  <td>{m.opened ? <span className="pill good">yes</span> : <span className="muted">—</span>}</td>
-                  <td>{m.clicked ? <span className="pill good">yes</span> : <span className="muted">—</span>}</td>
+                  <td className="t-lead" data-label=""><Link href={`/cocina/members/${m.id}`}>{m.name ?? m.email ?? "(no name)"}</Link></td>
+                  <td data-label="Opened">{m.opened ? <span className="pill good">yes</span> : <span className="muted">—</span>}</td>
+                  <td data-label="Clicked">{m.clicked ? <span className="pill good">yes</span> : <span className="muted">—</span>}</td>
                 </tr>
               ))}
             </tbody>

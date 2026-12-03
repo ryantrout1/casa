@@ -111,6 +111,9 @@ table.t tr.row-link:focus-visible { outline: 2px solid #3B628D; outline-offset: 
 .compose select { width: 100%; padding: 10px 12px; border: 1px solid #cfd3da; border-radius: 8px; font-size: 0.95rem; font-family: inherit; background: #fff; }
 .bk-toggle { display: flex !important; align-items: center; gap: 10px; border: 1px solid #cfd3da; border-radius: 8px; padding: 0 12px; height: 42px; cursor: pointer; font-size: 0.92rem !important; color: #1f2937 !important; font-weight: 500 !important; background: #fff; margin: 0 !important; white-space: nowrap; }
 .bk-toggle input { width: 18px; height: 18px; accent-color: #16A89E; cursor: pointer; }
+/* .compose input sets width 100%, which stretched this checkbox across the
+   whole toggle. */
+.compose .bk-toggle input { width: 18px; flex: none; padding: 0; }
 .bk-toggle.on { border-color: #55B1AD; background: #f0faf8; color: #166a43 !important; font-weight: 700 !important; }
 .bk-actions { display: flex; align-items: center; gap: 14px; margin-top: 4px; }
 .bk-saved { color: #16794f; font-weight: 700; font-size: 0.9rem; }
@@ -210,6 +213,11 @@ table.t a:hover { text-decoration: underline; }
 .compose .confirm-row { margin-top: 10px; padding: 12px 14px; background: #fff6ec; border: 1px solid #f3e4d3; border-radius: 8px; }
 .compose .confirm-row label { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: #8a5a1e; font-weight: 700; cursor: pointer; margin: 0; }
 .compose .confirm-row input { width: 18px; height: 18px; accent-color: #EF7126; cursor: pointer; flex: none; }
+
+/* Campaign detail: channel table column widths (were inline, which phones
+   could not override). */
+.cc-name { width: 200px; }
+.cc-state { width: 110px; }
 
 /* Rewards queue redeem button. --orng only exists on the public site (.v8),
    so here it resolved to nothing and the white label sat on no background.
@@ -402,4 +410,15 @@ table.t a:hover { text-decoration: underline; }
   .bk-toggle { height: 44px; }
   .bk-layout .compose button { min-height: 44px; }
   .bk-danger { min-height: 44px; }
+}
+
+/* Phones: Campaigns, Website and campaign detail (Phase 3). */
+@media (max-width: 640px) {
+  /* Chip and button rows inside a labeled card cell line up on the right,
+     with the values. */
+  table.t-stack td .t-chips { justify-content: flex-end; }
+  table.t-stack td.t-editor { padding: 12px; border-radius: 8px; }
+  .email-preview { overflow-wrap: anywhere; }
+  .email-preview img { max-width: 100% !important; height: auto !important; }
+  .tab-link { min-height: 40px; }
 }

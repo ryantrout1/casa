@@ -242,7 +242,7 @@ export default async function CampaignsPage({
         {shown.length === 0 ? (
           <p className="muted">Nothing here.</p>
         ) : (
-          <table className="t">
+          <table className="t t-stack">
             <thead>
               <tr>
                 <th>Campaign</th>
@@ -261,7 +261,7 @@ export default async function CampaignsPage({
                 const when = r.sent_at ?? r.scheduled_for ?? r.created_at;
                 return (
                   <tr key={r.id}>
-                    <td>
+                    <td className="t-lead" data-label="">
                       <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
                         {r.image_url ? (
                           // eslint-disable-next-line @next/next/no-img-element
@@ -286,11 +286,11 @@ export default async function CampaignsPage({
                         </span>
                       </div>
                     </td>
-                    <td>
+                    <td data-label="Status">
                       <span className={STATUS_CLS[view.status]}>{view.label}</span>
                     </td>
-                    <td>
-                      <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
+                    <td data-label="Channels">
+                      <div className="t-chips" style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
                         {view.channels.map((c) => (
                           <span
                             key={c.key}
@@ -304,7 +304,7 @@ export default async function CampaignsPage({
                         ))}
                       </div>
                     </td>
-                    <td>
+                    <td data-label="Email results">
                       {r.sent_count > 0 ? (
                         <span>
                           {r.sent_count} sent
@@ -316,7 +316,7 @@ export default async function CampaignsPage({
                         <span className="muted">No email</span>
                       )}
                     </td>
-                    <td className="muted">
+                    <td className="muted" data-label="When">
                       {view.status === "scheduled" && r.scheduled_for ? "Goes " : ""}
                       {fmt(when)}
                     </td>

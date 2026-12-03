@@ -666,7 +666,7 @@ export default function FiestaManager({
         {rows.length === 0 ? (
           <p className="muted">No fiestas yet. Publish one from Campaigns.</p>
         ) : (
-          <table className="t">
+          <table className="t t-stack">
             <thead>
               <tr>
                 <th>Flyer</th>
@@ -681,7 +681,7 @@ export default function FiestaManager({
                 return (
                   <Fragment key={r.id}>
                   <tr style={{ opacity: busyId === r.id ? 0.5 : 1 }}>
-                    <td>
+                    <td className="t-lead" data-label="">
                       <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
                         <img
                           src={r.image_url}
@@ -700,7 +700,7 @@ export default function FiestaManager({
                         </span>
                       </div>
                     </td>
-                    <td className="muted">
+                    <td className="muted" data-label="Date">
                       {fmtDate(r.event_date, r.is_evergreen)}
                       {r.starts_at ? (
                         <>
@@ -715,8 +715,8 @@ export default function FiestaManager({
                         </>
                       ) : null}
                     </td>
-                    <td>
-                      <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                    <td data-label="Live on">
+                      <div className="t-chips" style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                         {SURFACES.map((s) => {
                           const active = on.includes(s);
                           return (
@@ -762,8 +762,8 @@ export default function FiestaManager({
                         </button>
                       </div>
                     </td>
-                    <td>
-                      <div style={{ display: "flex", gap: 6 }}>
+                    <td className="t-actions" data-label="">
+                      <div className="t-chips" style={{ display: "flex", gap: 6 }}>
                         <button
                           type="button"
                           className="pill"
@@ -797,7 +797,7 @@ export default function FiestaManager({
                   </tr>
                   {editId === r.id && draft ? (
                     <tr key={`${r.id}-edit`}>
-                      <td colSpan={4} style={{ background: "#f7f9fc" }}>
+                      <td colSpan={4} className="t-editor" data-label="" style={{ background: "#f7f9fc" }}>
                         <div style={{ display: "grid", gap: 10, padding: "6px 2px 12px" }}>
                           <p className="muted" style={{ margin: 0, fontSize: 13 }}>
                             Fills the homepage hero when this fiesta is the hero. Leave the

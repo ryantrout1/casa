@@ -82,19 +82,19 @@ export default function CampaignChannels({
       <h2>Where it is right now</h2>
       {err ? <p style={{ color: "#c0392b" }}>{err}</p> : null}
       {fiestaId ? (
-        <table className="t" style={{ marginBottom: 12 }}>
+        <table className="t t-stack" style={{ marginBottom: 12 }}>
           <tbody>
             {surfaces.map((s) => (
               <tr key={s.id}>
-                <td style={{ width: 200 }}>
+                <td className="t-lead cc-name" data-label="">
                   <strong>{CHANNEL_LABEL[s.id]}</strong>
                 </td>
-                <td style={{ width: 110 }}>
+                <td className="cc-state" data-label="Status">
                   <span className={state[s.id] ? "pill good" : "pill"}>
                     {state[s.id] ? "Showing" : "Off"}
                   </span>
                 </td>
-                <td style={{ textAlign: "right" }}>
+                <td className="t-actions" data-label="" style={{ textAlign: "right" }}>
                   <button
                     type="button"
                     className="pill"
