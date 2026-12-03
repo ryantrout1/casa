@@ -110,10 +110,9 @@ table.t tr.row-link:focus-visible { outline: 2px solid #3B628D; outline-offset: 
 .bk-grid .field-c { margin-bottom: 0; }
 .compose select { width: 100%; padding: 10px 12px; border: 1px solid #cfd3da; border-radius: 8px; font-size: 0.95rem; font-family: inherit; background: #fff; }
 .bk-toggle { display: flex !important; align-items: center; gap: 10px; border: 1px solid #cfd3da; border-radius: 8px; padding: 0 12px; height: 42px; cursor: pointer; font-size: 0.92rem !important; color: #1f2937 !important; font-weight: 500 !important; background: #fff; margin: 0 !important; white-space: nowrap; }
-.bk-toggle input { width: 18px; height: 18px; accent-color: #16A89E; cursor: pointer; }
-/* .compose input sets width 100%, which stretched this checkbox across the
-   whole toggle. */
-.compose .bk-toggle input { width: 18px; flex: none; padding: 0; }
+/* Scoped under .compose so it beats .compose input's width 100%, which
+   stretched this checkbox across the whole toggle. */
+.compose .bk-toggle input { width: 18px; height: 18px; flex: none; padding: 0; accent-color: #16A89E; cursor: pointer; }
 .bk-toggle.on { border-color: #55B1AD; background: #f0faf8; color: #166a43 !important; font-weight: 700 !important; }
 .bk-actions { display: flex; align-items: center; gap: 14px; margin-top: 4px; }
 .bk-saved { color: #16794f; font-weight: 700; font-size: 0.9rem; }
@@ -352,7 +351,9 @@ table.t a:hover { text-decoration: underline; }
    card, and unlabeled cells (actions, editors) run full width. Tables
    without .t-stack are untouched. */
 @media (max-width: 640px) {
-  .panel:has(> table.t-stack) { background: transparent; border: 0; padding: 0; }
+  /* A panel that is just a heading and a list drops its box so the cards sit
+     on the page; a panel with its own text (.lede) keeps it. */
+  .panel:has(> table.t-stack):not(:has(> .lede)) { background: transparent; border: 0; padding: 0; }
   table.t-stack, table.t-stack tbody { display: block; width: 100%; }
   table.t-stack thead { display: none; }
   table.t-stack tr {
@@ -374,6 +375,7 @@ table.t a:hover { text-decoration: underline; }
     order: -1; text-align: left; font-size: 1.02rem; font-weight: 700;
     color: #1f2430; padding: 0 0 6px;
   }
+  table.t-stack td.t-lead .muted { font-weight: 400; }
   table.t-stack td.t-actions { text-align: right; padding-top: 10px; }
   table.t-stack td[colspan] { text-align: left; }
   table.t-stack tr.row-link:hover td { background: transparent; }
@@ -417,8 +419,18 @@ table.t a:hover { text-decoration: underline; }
   /* Chip and button rows inside a labeled card cell line up on the right,
      with the values. */
   table.t-stack td .t-chips { justify-content: flex-end; }
-  table.t-stack td.t-editor { padding: 12px; border-radius: 8px; }
+  /* The fiesta Hero copy editor opens as a second row; join it to its card
+     and let its controls wrap whole words. */
+  table.t-stack td.t-editor { padding: 12px; border-radius: 8px; text-align: left; overflow-wrap: normal; }
+  table.t-stack td.t-editor button { white-space: nowrap; }
+  table.t-stack tr:has(+ tr > td.t-editor) {
+    margin-bottom: 0; border-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0;
+  }
+  table.t-stack tr:has(> td.t-editor) {
+    border-top: 0; border-top-left-radius: 0; border-top-right-radius: 0; padding-top: 0;
+  }
   .email-preview { overflow-wrap: anywhere; }
-  .email-preview img { max-width: 100% !important; height: auto !important; }
+  /* !important: the email body carries inline max-width on its images. */
+  .email-preview img { max-width: 100% !important; height: auto; }
   .tab-link { min-height: 40px; }
 }
