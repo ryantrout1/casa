@@ -177,11 +177,6 @@ table.t a:hover { text-decoration: underline; }
 .compose .send-msg.ok { color: #1f7a44; font-size: 0.9rem; }
 .compose .send-msg.err { color: #c0392b; font-size: 0.9rem; }
 
-@media (max-width: 720px) {
-  .cq-sidebar { width: 64px; }
-  .cq-brand .name, .cq-item span:not(.tag), .cq-item .tag, .cq-group-label { display: none; }
-  .cq-item { justify-content: center; }
-}
 
 /* Campaign flyer upload */
 .compose input[type="file"] { padding: 8px; border: 1px dashed #cfd3da; background: #fbfbfc; }
@@ -273,3 +268,67 @@ table.t a:hover { text-decoration: underline; }
 .wiz-review-row { display: grid; grid-template-columns: 170px 110px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #f0f1f4; }
 @media (max-width: 700px) { .wiz-review-row { grid-template-columns: 1fr auto; } }
 .wiz-sub-label { display: block; font-size: 0.78rem; line-height: 1.35; color: #6b7280; font-weight: 400; margin-top: 2px; }
+
+/* ===== Mobile admin (/plan "Mobile-friendly /cocina admin") =====
+   Every rule below sits inside a max-width query so desktop is untouched. */
+
+/* Drawer controls exist in the markup on every screen but only show on
+   phones and tablets. */
+.cq-menu, .cq-close, .cq-backdrop { display: none; }
+
+/* Phones and portrait tablets: the sidebar becomes a slide-in drawer opened
+   from the top bar. Hidden (visibility) while closed, so its links drop out
+   of the tab order and the screen reader tree. */
+@media (max-width: 860px) {
+  .cq-sidebar {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 60;
+    width: min(84vw, 300px); height: auto;
+    transform: translateX(-100%); visibility: hidden;
+    transition: transform 0.22s ease, visibility 0s linear 0.22s;
+  }
+  .cq.nav-open .cq-sidebar {
+    transform: none; visibility: visible;
+    box-shadow: 0 10px 40px rgba(20, 24, 33, 0.25);
+    transition: transform 0.22s ease;
+  }
+  .cq-backdrop {
+    display: block; position: fixed; inset: 0; z-index: 55;
+    background: rgba(20, 24, 33, 0.45);
+    opacity: 0; pointer-events: none; transition: opacity 0.22s ease;
+  }
+  .cq.nav-open .cq-backdrop { opacity: 1; pointer-events: auto; }
+  .cq.nav-open .cq-main { overflow: hidden; }
+
+  .cq-menu, .cq-close {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; flex: none; padding: 0;
+    border: 0; border-radius: 10px; background: transparent; cursor: pointer;
+  }
+  .cq-menu { margin-left: -10px; color: #1f2430; }
+  .cq-close { position: absolute; top: 6px; right: 6px; color: #6b7280; }
+  .cq-menu:hover, .cq-close:hover { background: #f1f3f7; }
+  .cq-menu svg, .cq-close svg { width: 24px; height: 24px; }
+  .cq-brand { position: relative; padding-top: 26px; }
+
+  .cq-item { min-height: 44px; padding: 10px 12px; font-size: 0.95rem; }
+  .cq-lock { min-height: 44px; font-size: 0.9rem; }
+  .cq-topbar { padding: 0 16px; gap: 6px; }
+}
+@media (max-width: 860px) and (prefers-reduced-motion: reduce) {
+  .cq-sidebar, .cq.nav-open .cq-sidebar, .cq-backdrop { transition: none; }
+}
+
+/* Phones: full-width content, thumb-sized controls, and 16px form fields.
+   iPhone zooms the page when a field under 16px gets focus; !important is
+   there to beat the few inline font sizes on admin fields. */
+@media (max-width: 640px) {
+  .cq-inner { padding: 18px 16px 32px; }
+  .cq-inner h1 { font-size: 1.35rem; }
+  .cq-inner input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  .cq-inner select,
+  .cq-inner textarea,
+  .rte-area { font-size: 16px !important; }
+  .search input { min-height: 44px; }
+  .search button, .pager button, .pager-size select { min-height: 44px; }
+  .redeem-btn { min-height: 44px; padding: 10px 18px; }
+}

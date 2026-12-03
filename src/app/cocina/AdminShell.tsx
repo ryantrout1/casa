@@ -2,40 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-
-type Item = { label: string; href?: string; icon: string; soon?: boolean };
-type Group = { group: string; items: Item[] };
-
-const NAV: Group[] = [
-  {
-    group: "Overview",
-    items: [
-      { label: "Dashboard", href: "/cocina", icon: "dashboard" },
-      { label: "Bookings", href: "/cocina/bookings", icon: "calendar" },
-    ],
-  },
-  {
-    group: "Members",
-    items: [
-      { label: "All Members", href: "/cocina/members", icon: "members" },
-      { label: "Rewards", href: "/cocina/rewards", icon: "gift" },
-    ],
-  },
-  {
-    group: "Marketing",
-    items: [
-      { label: "Campaigns", href: "/cocina/campaigns", icon: "mail" },
-      { label: "Website", href: "/cocina/website", icon: "flyer" },
-      { label: "Channels", href: "/cocina/channels", icon: "plug" },
-    ],
-  },
-  { group: "Settings", items: [{ label: "Settings", icon: "gear", soon: true }] },
-];
-
-function isActive(href: string, pathname: string): boolean {
-  if (href === "/cocina") return pathname === "/cocina";
-  return pathname === href || pathname.startsWith(href + "/");
-}
+import { useEffect, useRef, useState } from "react";
+import { NAV, currentLabel, drawerOpen, isActive } from "@/lib/adminNav";
 
 function Icon({ name }: { name: string }) {
   const paths: Record<string, React.ReactNode> = {
@@ -112,14 +80,49 @@ function Icon({ name }: { name: string }) {
 
 export default function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || "/cocina";
-  const current =
-    NAV.flatMap((g) => g.items).find((i) => i.href && isActive(i.href, pathname))?.label ??
-    "Admin";
+  const current = currentLabel(pathname);
+
+  // Phone/tablet nav drawer. It remembers the page it was opened on, so any
+  // navigation closes it (see drawerOpen). On desktop the menu button is
+  // hidden and none of this shows.
+  const [openedAt, setOpenedAt] = useState<string | null>(null);
+  const open = drawerOpen(openedAt, pathname);
+  const close = () => setOpenedAt(null);
+  const menuRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const wasOpen = useRef(false);
+
+  useEffect(() => {
+    if (open) {
+      wasOpen.current = true;
+      closeRef.current?.focus();
+      const onKey = (e: KeyboardEvent) => {
+        if (e.key === "Escape") setOpenedAt(null);
+      };
+      document.addEventListener("keydown", onKey);
+      return () => document.removeEventListener("keydown", onKey);
+    }
+    if (wasOpen.current) {
+      wasOpen.current = false;
+      menuRef.current?.focus();
+    }
+  }, [open]);
 
   return (
-    <div className="cq">
-      <aside className="cq-sidebar">
+    <div className={`cq${open ? " nav-open" : ""}`}>
+      <aside className="cq-sidebar" id="cq-nav-drawer" aria-label="Admin menu">
         <div className="cq-brand">
+          <button
+            type="button"
+            ref={closeRef}
+            className="cq-close"
+            aria-label="Close menu"
+            onClick={close}
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/email/logo.jpg" alt="Casa de Leyva" className="cq-logo" />
           <div className="cq-brand-tag">Rewards Admin</div>
@@ -140,6 +143,8 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
                     key={it.label}
                     href={it.href}
                     className={`cq-item${isActive(it.href, pathname) ? " active" : ""}`}
+                    aria-current={isActive(it.href, pathname) ? "page" : undefined}
+                    onClick={close}
                   >
                     <Icon name={it.icon} />
                     <span>{it.label}</span>
@@ -162,9 +167,23 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
           </button>
         </div>
       </aside>
+      <div className="cq-backdrop" aria-hidden="true" onClick={close} />
       <div className="cq-main">
         <div className="cq-topbar">
-          <span>Casa Rewards</span>
+          <button
+            type="button"
+            ref={menuRef}
+            className="cq-menu"
+            aria-label="Open menu"
+            aria-controls="cq-nav-drawer"
+            aria-expanded={open}
+            onClick={() => setOpenedAt(pathname)}
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+          <span className="crumb-root">Casa Rewards</span>
           <span className="sep">›</span>
           <span className="cur">{current}</span>
         </div>
