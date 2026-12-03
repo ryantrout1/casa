@@ -152,7 +152,7 @@ export default async function MemberPage({
         {visits.length === 0 ? (
           <p className="muted">No visits logged yet.</p>
         ) : (
-          <table className="t t-stack">
+          <table className="t">
             <thead>
               <tr>
                 <th>Date</th>
@@ -161,7 +161,7 @@ export default async function MemberPage({
             <tbody>
               {visits.map((v) => (
                 <tr key={v.id}>
-                  <td data-label="Date">{fmtDay(v.visit_date)}</td>
+                  <td>{fmtDay(v.visit_date)}</td>
                 </tr>
               ))}
             </tbody>

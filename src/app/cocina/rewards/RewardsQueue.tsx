@@ -97,7 +97,7 @@ export default function RewardsQueue({ rows }: { rows: Row[] }) {
                       {days}d waiting
                     </span>
                   </td>
-                  <td className="t-actions" data-label="" style={{ textAlign: "right" }}><RedeemButton rewardId={r.id} /></td>
+                  <td className="t-actions" data-label=""><RedeemButton rewardId={r.id} /></td>
                 </tr>
               );
             })}

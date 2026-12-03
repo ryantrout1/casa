@@ -400,6 +400,6 @@ table.t a:hover { text-decoration: underline; }
   .bk-head { flex-wrap: wrap; gap: 10px; }
   .bk-actions { flex-wrap: wrap; }
   .bk-toggle { height: 44px; }
-  .compose button { min-height: 44px; }
+  .bk-layout .compose button { min-height: 44px; }
   .bk-danger { min-height: 44px; }
 }
