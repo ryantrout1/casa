@@ -52,3 +52,10 @@ export function currentLabel(pathname: string): string {
 export function drawerOpen(openedAt: string | null, pathname: string): boolean {
   return openedAt !== null && openedAt === pathname;
 }
+
+// What to remember on the next render. Once the page has changed, the page
+// the drawer was opened on is forgotten, so coming back to it later (the back
+// button, a link in the page) does not reopen the drawer.
+export function keepOpenedAt(openedAt: string | null, pathname: string): string | null {
+  return drawerOpen(openedAt, pathname) ? openedAt : null;
+}

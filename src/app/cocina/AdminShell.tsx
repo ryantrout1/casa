@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { NAV, currentLabel, drawerOpen, isActive } from "@/lib/adminNav";
+import { NAV, currentLabel, drawerOpen, isActive, keepOpenedAt } from "@/lib/adminNav";
 
 function Icon({ name }: { name: string }) {
   const paths: Record<string, React.ReactNode> = {
@@ -86,6 +86,10 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   // navigation closes it (see drawerOpen). On desktop the menu button is
   // hidden and none of this shows.
   const [openedAt, setOpenedAt] = useState<string | null>(null);
+  // Forget the page once it changes, or coming back to it would reopen the
+  // drawer. Setting state during render is React's pattern for this.
+  const kept = keepOpenedAt(openedAt, pathname);
+  if (kept !== openedAt) setOpenedAt(kept);
   const open = drawerOpen(openedAt, pathname);
   const close = () => setOpenedAt(null);
   const menuRef = useRef<HTMLButtonElement>(null);
@@ -99,8 +103,19 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
       const onKey = (e: KeyboardEvent) => {
         if (e.key === "Escape") setOpenedAt(null);
       };
+      // Widening past the drawer breakpoint (a rotated tablet, a resized
+      // window) closes it, so the desktop page is never left inert.
+      const wide = window.matchMedia("(min-width: 861px)");
+      const onWide = () => {
+        if (wide.matches) setOpenedAt(null);
+      };
+      onWide();
       document.addEventListener("keydown", onKey);
-      return () => document.removeEventListener("keydown", onKey);
+      wide.addEventListener("change", onWide);
+      return () => {
+        document.removeEventListener("keydown", onKey);
+        wide.removeEventListener("change", onWide);
+      };
     }
     if (wasOpen.current) {
       wasOpen.current = false;
@@ -168,7 +183,9 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
         </div>
       </aside>
       <div className="cq-backdrop" aria-hidden="true" onClick={close} />
-      <div className="cq-main">
+      {/* While the drawer is open the page behind it is inert, so Tab
+          stays inside the menu. */}
+      <div className="cq-main" inert={open}>
         <div className="cq-topbar">
           <button
             type="button"
@@ -183,7 +200,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
               <path d="M4 7h16M4 12h16M4 17h16" />
             </svg>
           </button>
-          <span className="crumb-root">Casa Rewards</span>
+          <span>Casa Rewards</span>
           <span className="sep">›</span>
           <span className="cur">{current}</span>
         </div>

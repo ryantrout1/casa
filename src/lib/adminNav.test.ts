@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { NAV, currentLabel, drawerOpen, isActive } from "./adminNav";
+import { NAV, currentLabel, drawerOpen, isActive, keepOpenedAt } from "./adminNav";
 
 // /plan "Mobile-friendly /cocina admin", Phase 1. The admin nav's decisions
 // live here so they can be tested; AdminShell only renders what these return.
@@ -52,6 +52,22 @@ describe("drawerOpen", () => {
   it("closes itself on any navigation, including the back button", () => {
     expect(drawerOpen("/cocina", "/cocina/bookings")).toBe(false);
     expect(drawerOpen("/cocina/bookings/abc", "/cocina/bookings")).toBe(false);
+  });
+});
+
+describe("keepOpenedAt", () => {
+  it("keeps the page while the drawer is still open on it", () => {
+    expect(keepOpenedAt("/cocina/bookings", "/cocina/bookings")).toBe("/cocina/bookings");
+  });
+
+  it("forgets the page once you leave it, so coming back does not reopen the drawer", () => {
+    const afterLeaving = keepOpenedAt("/cocina/bookings/abc", "/cocina/bookings");
+    expect(afterLeaving).toBeNull();
+    expect(drawerOpen(afterLeaving, "/cocina/bookings/abc")).toBe(false);
+  });
+
+  it("stays closed when nothing was opened", () => {
+    expect(keepOpenedAt(null, "/cocina")).toBeNull();
   });
 });
 

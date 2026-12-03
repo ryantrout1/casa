@@ -177,7 +177,6 @@ table.t a:hover { text-decoration: underline; }
 .compose .send-msg.ok { color: #1f7a44; font-size: 0.9rem; }
 .compose .send-msg.err { color: #c0392b; font-size: 0.9rem; }
 
-
 /* Campaign flyer upload */
 .compose input[type="file"] { padding: 8px; border: 1px dashed #cfd3da; background: #fbfbfc; }
 .compose .img-preview { display: flex; align-items: flex-start; gap: 14px; }
@@ -270,7 +269,8 @@ table.t a:hover { text-decoration: underline; }
 .wiz-sub-label { display: block; font-size: 0.78rem; line-height: 1.35; color: #6b7280; font-weight: 400; margin-top: 2px; }
 
 /* ===== Mobile admin (/plan "Mobile-friendly /cocina admin") =====
-   Every rule below sits inside a max-width query so desktop is untouched. */
+   Apart from hiding the drawer controls just below, every rule here sits
+   inside a max-width query, so desktop is untouched. */
 
 /* Drawer controls exist in the markup on every screen but only show on
    phones and tablets. */
@@ -306,13 +306,17 @@ table.t a:hover { text-decoration: underline; }
   }
   .cq-menu { margin-left: -10px; color: #1f2430; }
   .cq-close { position: absolute; top: 6px; right: 6px; color: #6b7280; }
-  .cq-menu:hover, .cq-close:hover { background: #f1f3f7; }
   .cq-menu svg, .cq-close svg { width: 24px; height: 24px; }
   .cq-brand { position: relative; padding-top: 26px; }
 
   .cq-item { min-height: 44px; padding: 10px 12px; font-size: 0.95rem; }
   .cq-lock { min-height: 44px; font-size: 0.9rem; }
   .cq-topbar { padding: 0 16px; gap: 6px; }
+}
+/* Hover tint only where there is a real pointer; on a phone it would stick
+   after a tap. */
+@media (max-width: 860px) and (hover: hover) {
+  .cq-menu:hover, .cq-close:hover { background: #f1f3f7; }
 }
 @media (max-width: 860px) and (prefers-reduced-motion: reduce) {
   .cq-sidebar, .cq.nav-open .cq-sidebar, .cq-backdrop { transition: none; }
