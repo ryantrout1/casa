@@ -38,6 +38,27 @@ describe("Thanksgiving 2026", () => {
   });
 });
 
+describe("Christmas 2026 and New Year's 2027", () => {
+  it("closes Dec 24, 25, 31 and Jan 1, and no day around them", () => {
+    for (const d of ["2026-12-24", "2026-12-25"]) expect(closedOn(d)?.id, d).toBe("christmas-2026");
+    for (const d of ["2026-12-31", "2027-01-01"]) expect(closedOn(d)?.id, d).toBe("new-years-2027");
+    for (const d of ["2026-12-23", "2026-12-26", "2026-12-30", "2027-01-02"]) expect(closedOn(d), d).toBeNull();
+  });
+
+  it("announces Christmas through Dec 25, New Year's from Dec 26, and nothing from Jan 2", () => {
+    expect(noticeFor("2026-12-15")).toBeNull();
+    for (const d of ["2026-12-16", "2026-12-24", "2026-12-25"]) expect(noticeFor(d)?.id, d).toBe("christmas-2026");
+    for (const d of ["2026-12-26", "2026-12-31", "2027-01-01"]) expect(noticeFor(d)?.id, d).toBe("new-years-2027");
+    expect(noticeFor("2027-01-02")).toBeNull();
+  });
+
+  it("names the New Year's days while the Christmas notice is up", () => {
+    const b = bannerLines(closedOn("2026-12-24")!, "2026-12-20");
+    expect(b.lead).toBe("Closed for Christmas: Thursday & Friday, Dec 24 & 25.");
+    expect(b.reopen).toContain("Also closed Dec 31 & Jan 1.");
+  });
+});
+
 describe("bannerLines", () => {
   it("names the days before the closure and says 'today' during it", () => {
     expect(bannerLines(TG, "2026-11-24").lead).toBe(

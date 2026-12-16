@@ -46,6 +46,26 @@ export const CLOSURES: Closure[] = [
         "Happy Thanksgiving!",
     },
   },
+  {
+    // Announced together with New Year's: noticeFor shows one closure at a
+    // time, so the New Year's days ride on this one's reopen line.
+    id: "christmas-2026",
+    name: "Christmas",
+    dates: ["2026-12-24", "2026-12-25"],
+    announceFrom: "2026-12-16",
+    daysLabel: "Thursday & Friday, Dec 24 & 25",
+    shortDays: "Thu 12/24 & Fri 12/25",
+    reopen: "Back Saturday, Dec 26 at 10 AM. Also closed Dec 31 & Jan 1.",
+  },
+  {
+    id: "new-years-2027",
+    name: "New Year's",
+    dates: ["2026-12-31", "2027-01-01"],
+    announceFrom: "2026-12-26",
+    daysLabel: "Thursday & Friday, Dec 31 & Jan 1",
+    shortDays: "Thu 12/31 & Fri 1/1",
+    reopen: "Back Saturday, Jan 2 at 10 AM for brunch.",
+  },
 ];
 
 function lastDate(c: Closure): string {
