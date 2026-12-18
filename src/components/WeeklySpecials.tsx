@@ -1,3 +1,4 @@
+import { HAPPY_HOUR } from "@/lib/business";
 import type { CSSProperties } from "react";
 import { phoenixWeekday } from "@/lib/specials";
 import { buildSpecialsView, toneStyle } from "@/lib/specialsView";
@@ -132,7 +133,7 @@ export default function WeeklySpecials() {
         </ul>
 
         <div className="also">
-          <b>Happy Hour</b> Tue&ndash;Thu &middot;{" "}
+          <b>Happy Hour</b> {HAPPY_HOUR.short} &middot;{" "}
           <b>Weekend Brunch</b> Sat &amp; Sun &middot;{" "}
           <b>Micheladas Preparadas</b>
         </div>

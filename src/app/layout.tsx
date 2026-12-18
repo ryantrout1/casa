@@ -10,7 +10,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Casa de Leyva — Mexican Restaurant & Cantina | Buckeye, AZ",
   description:
-    "Authentic Mexican flavors in the heart of Buckeye. Tacos, fajitas, margaritas, weekend brunch, and a fiesta every day at Casa de Leyva.",
+    "Family-run Mexican restaurant in downtown Buckeye, AZ. Molcajete, birria tacos, chilaquiles, margaritas and weekend brunch at Casa de Leyva.",
   verification: {
     google: "yDIXr2ZTkwu7nfCq2Mv-NGbnavRyh0zMvkHzF06GpmQ",
   },
