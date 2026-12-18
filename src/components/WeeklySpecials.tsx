@@ -132,7 +132,7 @@ export default function WeeklySpecials() {
         </ul>
 
         <div className="also">
-          <b>Happy Hour</b> Tue&ndash;Thu 3&ndash;5 PM &middot;{" "}
+          <b>Happy Hour</b> Tue&ndash;Thu &middot;{" "}
           <b>Weekend Brunch</b> Sat &amp; Sun &middot;{" "}
           <b>Micheladas Preparadas</b>
         </div>
